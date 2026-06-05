@@ -1,0 +1,24 @@
+# claude-backlog-kit labels
+# Format: name<TAB>color<TAB>description (hex without #, descriptions in English)
+# Lines starting with # are ignored.
+priority:high	D73A4A	Urgent — do first
+priority:medium	FBCA04	Important, not urgent
+priority:low	0E8A16	Can wait
+type:bug	B60205	Defect or regression
+type:feat	0366D6	New functionality
+type:refactor	5319E7	Code improvement without behavior change
+type:infra	F9A825	Infrastructure, config, deployment
+type:docs	BFD4F2	Documentation, ADRs, README
+type:research	9B59B6	Research, RFC, approach selection
+area:auth	1ABC9C	Authentication, sessions, access control
+area:ai	16A085	AI providers, prompts, model usage
+area:cron	11806A	Scheduled tasks and jobs
+area:billing	229954	Billing, subscriptions, usage tracking
+area:ui	27AE60	Components, layout, styling
+area:content	196F3D	Domain content and integrations
+area:infra	1E8449	Hosting, CI, env vars, monitoring
+status:todo	DDDDDD	Queued
+status:in-progress	0E8A16	Active work
+status:blocked	B60205	Blocked on external dependency
+status:review	5319E7	Ready, awaiting review or test
+kind:manual-action	000000	Not for Claude Code — dashboard/UI config done by hand
