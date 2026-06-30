@@ -39,9 +39,9 @@ Group by priority. Within each group sort by `updatedAt` descending (most recent
 
 ```
 HIGH (N)
-  #47  Pass request.signal to streamText for client-disconnect       area:ai      2d
-  #48  Replace ALLOW_TEST_SEED with VERCEL_ENV check                 area:auth    2d
-  #49  Set hard monthly spend cap on Anthropic API key  [manual]     area:ai      2d
+  #47  Cancel in-flight request on client disconnect                 area:core    2d
+  #48  Validate webhook signatures before processing                 area:core    2d
+  #49  Enable WAF in the hosting dashboard               [manual]     area:infra   2d
 
 MEDIUM (N)
   #50  ...

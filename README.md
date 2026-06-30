@@ -9,7 +9,7 @@ Three slash commands — `/ticket`, `/backlog`, `/take` — plus a recommended l
 - **`/ticket "title"`** — create a GitHub issue from a template the agent fills in from session context. Includes acceptance criteria and related files.
 - **`/backlog [filter]`** — list open tickets grouped by priority. Filters: `high`, `medium`, `low`, `manual`, `area:*`, or free text.
 - **`/take [num|search]`** — pull a ticket into work. Reads it, marks `status:in-progress`, creates a branch via `gh issue develop`, investigates the blast radius, briefs you with a plan.
-- **21 labels** in a minimal taxonomy: `priority:*`, `type:*`, `area:*`, `status:*`, `kind:manual-action`.
+- **17 labels** in a minimal taxonomy: `priority:*`, `type:*`, `area:*`, `status:*`, `kind:manual-action`.
 - **`CLAUDE.md` block** explaining the workflow to the agent.
 
 ## Install
@@ -21,7 +21,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/RBCHK/claude-backlog-kit/mai
 Run this inside any git repo that has a GitHub remote. The script:
 
 1. Drops `/ticket`, `/backlog`, `/take` into `.claude/commands/`.
-2. Creates the 21 labels via `gh label create --force` (idempotent).
+2. Creates the 17 labels via `gh label create --force` (idempotent).
 3. Appends a `## Backlog Management` block to `CLAUDE.md` (creates the file if missing, skips if the block is already there).
 4. Adds `.claude/backlog-notes.md` to `.gitignore`.
 
@@ -60,13 +60,13 @@ Claude drafts an issue body with context, acceptance criteria, and related files
 
 ```
 HIGH (3)
-  #47  Pass request.signal to streamText for client-disconnect       area:ai      2d
-  #48  Replace ALLOW_TEST_SEED with VERCEL_ENV check                 area:auth    2d
-  #49  Set hard monthly spend cap on Anthropic API key  [manual]     area:ai      2d
+  #47  Cancel in-flight request on client disconnect                 area:core    2d
+  #48  Validate webhook signatures before processing                 area:core    2d
+  #49  Enable WAF in the hosting dashboard               [manual]     area:infra   2d
 
 MEDIUM (2)
-  #50  Calibrate AI quota estimates                                  area:billing 5d
-  #51  Audit CRON_SECRET hygiene                                     area:cron    5d
+  #50  Tidy empty-state spacing on the dashboard                     area:ui      5d
+  #51  Pin the CI runner image to a digest                           area:infra   5d
 
 Total open: 5 todo, 2 in-progress, 0 blocked. Use /take <num> or /take <search>.
 ```
@@ -81,11 +81,23 @@ Claude reads the issue with comments, refuses if it's marked `kind:manual-action
 
 - **`priority:*`** — `high`, `medium`, `low`
 - **`type:*`** — `bug`, `feat`, `refactor`, `infra`, `docs`, `research`
-- **`area:*`** — `auth`, `ai`, `cron`, `billing`, `ui`, `content`, `infra` (project-specific; edit `labels.tsv` to taste before installing)
+- **`area:*`** — ships with generic `ui`, `core`, `infra`. **These are placeholders** — every project's subsystems differ, so rename/extend them to match yours (see [Customizing areas](#customizing-areas)).
 - **`status:*`** — `todo`, `in-progress`, `blocked`, `review` (exactly one at a time)
 - **`kind:manual-action`** — dashboard/UI work with no code change. `/take` refuses to touch these.
 
-To customize the taxonomy, fork the repo and edit `labels.tsv`, then install from your fork via `CLAUDE_BACKLOG_KIT_REPO`.
+### Customizing areas
+
+`priority:*`, `type:*`, `status:*`, and `kind:manual-action` are universal — use them as-is. **`area:*` is the project-specific axis**: it ships with three generic placeholders (`ui`, `core`, `infra`) so the kit doesn't impose one project's structure on yours. Tailor them one of two ways:
+
+- **After install (quickest, no fork):** add or drop a couple of labels directly, then let the backlog grow from there —
+  ```bash
+  gh label create area:auth --color 1ABC9C --description "Authentication, sessions"
+  gh label delete  area:core --yes
+  ```
+  `/ticket` also creates a new `area:*` on the fly whenever none fits, so areas accrue as your codebase does.
+- **Before install (to set your own default):** fork the repo, edit `labels.tsv`, and install from your fork via `CLAUDE_BACKLOG_KIT_REPO`.
+
+> Note: the headline `curl | bash` install pulls `labels.tsv` from the kit's repo, so you can't edit it _before_ that one-liner runs — use the after-install path above, or fork.
 
 ## Optional: auto-log hook
 
@@ -124,7 +136,7 @@ Requires `jq` for parsing the hook payload.
 bash <(curl -fsSL https://raw.githubusercontent.com/RBCHK/claude-backlog-kit/main/uninstall.sh)
 ```
 
-Removes the command files and deletes the 21 labels (`gh` refuses to delete labels currently applied to issues — those survive). Leaves `CLAUDE.md` and `.gitignore` untouched; edit them by hand if you want them clean.
+Removes the command files and deletes the kit's labels (`gh` refuses to delete labels currently applied to issues — those survive; any custom `area:*` you added by hand are left alone). Leaves `CLAUDE.md` and `.gitignore` untouched; edit them by hand if you want them clean.
 
 ## Design notes
 

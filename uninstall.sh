@@ -53,7 +53,7 @@ echo "==> Removing labels (will preserve labels in use; gh emits a notice)"
 LABELS=(
     "priority:high" "priority:medium" "priority:low"
     "type:bug" "type:feat" "type:refactor" "type:infra" "type:docs" "type:research"
-    "area:auth" "area:ai" "area:cron" "area:billing" "area:ui" "area:content" "area:infra"
+    "area:ui" "area:core" "area:infra"
     "status:todo" "status:in-progress" "status:blocked" "status:review"
     "kind:manual-action"
 )
