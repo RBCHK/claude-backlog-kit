@@ -18,7 +18,7 @@ All `gh` commands below operate on the **current repository** (auto-detected fro
    - `status:todo` — always.
    - `priority:high|medium|low` — pick based on what the user said in this session. If genuinely unclear, ask.
    - `type:bug|feat|refactor|infra|docs|research` — pick based on the nature of the work.
-   - `area:*` — pick based on which subsystem. Ask if unclear. If the project uses a different `area:*` taxonomy, use that.
+   - `area:*` — pick based on which subsystem (check `gh label list` for this project's areas). The shipped `ui`/`core`/`infra` are generic starters; if none fits, create a new `area:*` label rather than forcing a bad fit.
    - `kind:manual-action` — add ONLY if the ticket is configuration/dashboard work with no code change (e.g. "set Anthropic budget cap in Console").
 
 3. **Draft the body** using this exact template (file paths in code style):

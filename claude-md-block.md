@@ -18,7 +18,7 @@ Long-lived backlog lives in the project's **GitHub Issues** (`gh` auto-detects t
 
 - `priority:high|medium|low` — urgency
 - `type:bug|feat|refactor|infra|docs|research` — kind of work
-- `area:auth|ai|cron|ui|billing|infra|content` — where in the code (project-specific; edit to taste)
+- `area:*` — where in the code. **Project-specific**: ships with generic `ui`, `core`, `infra` — rename/extend to your real subsystems (e.g. `auth`, `api`, `payments`). `/ticket` adds a new `area:*` when none fits.
 - `status:todo|in-progress|blocked|review` — state (exactly one at any time)
 - `kind:manual-action` — for dashboard/UI tasks with no code change (Vercel, Stripe, console toggles, etc.)
 
